@@ -136,6 +136,35 @@ async function loadRecords() {
   document.body.appendChild(script);
 }
 
+
+function mapSheetRow(row) {
+  const description = safeText(row["Issue Description"]);
+
+  const firstLine = description
+    .split(/\n/)[0]
+    .trim();
+
+  const title = firstLine.length > 90
+    ? firstLine.slice(0, 87) + "..."
+    : firstLine;
+
+  return {
+    id: safeText(row["Issue Number"]),
+    category: safeText(row["Categories"]),
+    service: "AWS",
+    title: title || "Untitled knowledge entry",
+    description: description,
+    symptoms: safeText(row["Symptoms"]),
+    rootCause: safeText(row["Root Cause Analysis"]),
+    resolution: safeText(row["Resolution Procedures"]),
+    resources: safeText(row["Helpful Tools or Resources"]),
+    keywords: "",
+    updated: ""
+  };
+}
+
+
+
 $("#searchForm").addEventListener("submit", event => { event.preventDefault(); state.query = searchInput.value; render(); $("#results").scrollIntoView({behavior:"smooth"}); });
 searchInput.addEventListener("input", () => {
   state.query = searchInput.value;
