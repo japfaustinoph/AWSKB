@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>AWS Knowledge Hub</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" data-view="home" aria-label="AWS Knowledge home">
+      <span class="brand-mark" aria-hidden="true">☁</span>
+      <span>AWS Knowledge</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="explore">Explore</button>
+      <button class="nav-link" data-view="learn">Learn</button>
+      <button class="nav-link" data-view="troubleshoot">Troubleshoot</button>
+    </nav>
+    <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-expanded="false">
+      <span class="menu-icon"></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <button data-view="home">Home</button>
+    <button data-view="explore">Explore</button>
+    <button data-view="learn">Learn</button>
+    <button data-view="troubleshoot">Troubleshoot</button>
+  </nav>
+
+  <main id="app" tabindex="-1">
+    <section class="hero page-view" id="homeView">
+      <div class="eyebrow">YOUR AWS KNOWLEDGE LIBRARY</div>
+      <h1>Everything AWS.<br><span>One place.</span></h1>
+      <p class="hero-copy">Learn cloud concepts, explore AWS services, and find clear solutions to technical problems.</p>
+      <form class="search-box hero-search" id="heroSearchForm" role="search">
+        <span class="search-symbol" aria-hidden="true"></span>
+        <input id="heroSearchInput" type="search" placeholder="Search AWS topics, symptoms, errors, and fixes..." autocomplete="off" aria-label="Search AWS knowledge">
+        <button class="search-submit" type="submit">Search</button>
+      </form>
+      <p class="search-hint">Try a service, concept, error message, or symptom.</p>
+    </section>
+
+    <section class="section category-section page-view" id="categorySection">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">EXPLORE THE LIBRARY</div>
+          <h2>Explore by category.</h2>
+          <p>Start with a topic and build your cloud knowledge.</p>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section recent-section page-view" id="recentSection">
+      <div class="section-heading split-heading">
+        <div>
+          <div class="eyebrow">KEEP LEARNING</div>
+          <h2>Recently updated.</h2>
+          <p>Fresh knowledge from the library.</p>
+        </div>
+        <button class="text-link" data-view="explore">Browse all knowledge <span>→</span></button>
+      </div>
+      <div class="article-grid" id="recentArticles">
+        <div class="state-card">
+          <span class="loader" aria-hidden="true"></span>
+          <p>Loading knowledge...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band page-view" id="featureBand">
+      <div class="feature-copy">
+        <div class="eyebrow">AWS TROUBLESHOOTING</div>
+        <h2>Find the cause.<br>Understand the fix.</h2>
+        <p>Explore symptoms, root causes, and clear resolution procedures in one place.</p>
+        <button class="button button-dark" data-view="troubleshoot">Explore troubleshooting <span>→</span></button>
+      </div>
+      <div class="feature-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="feature-cloud">☁</div>
+        <div class="feature-dot dot-one"></div>
+        <div class="feature-dot dot-two"></div>
+      </div>
+    </section>
+
+    <section class="page-view inner-page" id="exploreView" hidden>
+      <div class="page-intro">
+        <div class="eyebrow">THE KNOWLEDGE LIBRARY</div>
+        <h1>Explore AWS knowledge.</h1>
+        <p>Browse learning materials and troubleshooting guides by category.</p>
+      </div>
+      <div class="filter-bar">
+        <label class="filter-control"><span>Category</span>
+          <select id="categoryFilter"><option value="">All categories</option></select>
+        </label>
+        <label class="filter-control"><span>Sort</span>
+          <select id="sortFilter">
+            <option value="relevance">Relevance</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="results-meta" id="exploreMeta">Loading knowledge...</div>
+      <div class="article-list" id="exploreResults"></div>
+    </section>
+
+    <section class="page-view inner-page" id="searchView" hidden>
+      <div class="page-intro">
+        <div class="eyebrow">SEARCH THE LIBRARY</div>
+        <h1>What are you looking for?</h1>
+      </div>
+      <form class="search-box page-search" id="pageSearchForm" role="search">
+        <span class="search-symbol" aria-hidden="true"></span>
+        <input id="pageSearchInput" type="search" placeholder="Search descriptions, symptoms, causes, and fixes..." aria-label="Search knowledge">
+        <button class="search-submit" type="submit">Search</button>
+      </form>
+      <div class="filter-bar">
+        <label class="filter-control"><span>Category</span><select id="searchCategoryFilter"><option value="">All categories</option></select></label>
+      </div>
+      <div class="results-meta" id="searchMeta">Enter a search term to begin.</div>
+      <div class="article-list" id="searchResults"></div>
+    </section>
+
+    <section class="page-view inner-page" id="learnView" hidden>
+      <div class="page-intro">
+        <div class="eyebrow">LEARNING LIBRARY</div>
+        <h1>Build your AWS knowledge.</h1>
+        <p>Explore concepts, services, and technical guides at your own pace.</p>
+      </div>
+      <div class="learning-callout">
+        <div class="callout-icon">✦</div>
+        <div><h2>Start with the fundamentals.</h2><p>Choose a category below to discover the learning material available in the library.</p></div>
+      </div>
+      <div class="category-grid" id="learnCategoryGrid"></div>
+    </section>
+
+    <section class="page-view inner-page" id="troubleshootView" hidden>
+      <div class="page-intro">
+        <div class="eyebrow">TROUBLESHOOTING LIBRARY</div>
+        <h1>Let's solve the problem.</h1>
+        <p>Search by issue number, symptom, root cause, or what you are trying to fix.</p>
+      </div>
+      <form class="search-box page-search" id="troubleSearchForm" role="search">
+        <span class="search-symbol" aria-hidden="true"></span>
+        <input id="troubleSearchInput" type="search" placeholder="Describe the issue or error..." aria-label="Search troubleshooting guides">
+        <button class="search-submit" type="submit">Find solutions</button>
+      </form>
+      <div class="eyebrow trouble-label">BROWSE ALL TROUBLESHOOTING KNOWLEDGE</div>
+      <div class="results-meta" id="troubleMeta"></div>
+      <div class="article-list" id="troubleResults"></div>
+    </section>
+
+    <section class="page-view inner-page article-page" id="articleView" hidden>
+      <button class="back-link" id="backToResults">← Back to results</button>
+      <div id="articleContent"></div>
+    </section>
+
+    <section class="page-view inner-page category-page" id="categoryView" hidden>
+      <button class="back-link" id="backFromCategory">← Back to explore</button>
+      <div id="categoryContent"></div>
+    </section>
+
+    <section class="page-view inner-page" id="aboutView" hidden>
+      <div class="page-intro">
+        <div class="eyebrow">ABOUT THIS PROJECT</div>
+        <h1>Knowledge should be easy to find.</h1>
+        <p>A personal, independent learning and troubleshooting library for AWS and cloud technology.</p>
+      </div>
+      <p class="disclaimer">AWS Knowledge Hub is an independent learning resource. It is not affiliated with, endorsed by, or sponsored by Amazon Web Services or Amazon.com, Inc.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#" data-view="home"><span class="brand-mark">☁</span><span>AWS Knowledge</span></a>
+      <span class="footer-note">Learn. Explore. Troubleshoot.</span>
+    </div>
+    <div class="footer-bottom">
+      <span>Independent AWS learning resource</span>
+      <span>Content is provided for educational purposes.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
