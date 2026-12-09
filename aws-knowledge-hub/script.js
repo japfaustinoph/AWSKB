@@ -2,7 +2,7 @@
   Add your deployed Google Apps Script web app URL below.
   Example: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
 */
-const API_URL = "";
+const API_URL = "1EySXtaZqMkxcxhT_SCI4-9o0BZ4SKd3SyjJOYGZlT-CYmoKKSaQi7N1i";
 
 const fields = [
   "Issue ID", "Category", "AWS Service", "Issue Title", "Issue Description",
