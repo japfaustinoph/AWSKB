@@ -2,7 +2,7 @@
   Add your deployed Google Apps Script web app URL below.
   Example: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
 */
-const API_URL = "1EySXtaZqMkxcxhT_SCI4-9o0BZ4SKd3SyjJOYGZlT-CYmoKKSaQi7N1i";
+const API_URL = "https://script.google.com/macros/s/AKfycbwwlGSo8T_Y3yg_8ZFk8rwPZna-B68ZhSfNLzPC5xtyTamoY6YlPhNHIhBqwmKG8PwQ/exec";
 
 const fields = [
   "Issue ID", "Category", "AWS Service", "Issue Title", "Issue Description",
@@ -99,26 +99,43 @@ function openDetails(record) {
 async function loadRecords() {
   if (!API_URL) {
     state.loading = false;
-    state.error = "";
     render();
     return;
   }
-  try {
-    const response = await fetch(API_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Request failed (${response.status})`);
-    const payload = await response.json();
-    if (payload.error) throw new Error(payload.error);
-    const rows = Array.isArray(payload) ? payload : payload.records;
-    if (!Array.isArray(rows)) throw new Error("The API response did not contain a records array.");
-    state.records = rows.map(row => Object.fromEntries(fields.map(field => [field, getValue(row,field)])));
-    state.error = "";
-  } catch (error) {
-    state.error = error.message || "Unknown connection error.";
-  } finally {
+
+  const callbackName = "awsHubCallback";
+  const script = document.createElement("script");
+
+  window[callbackName] = function(payload) {
     state.loading = false;
+
+    if (payload.error) {
+      state.error = payload.error;
+    } else {
+      state.records = payload.records || [];
+      state.error = "";
+    }
+
     render();
-  }
+    delete window[callbackName];
+    script.remove();
+  };
+
+  script.onerror = function() {
+    state.loading = false;
+    state.error = "Unable to connect to Google Sheets.";
+    render();
+    delete window[callbackName];
+    script.remove();
+  };
+
+  script.src = API_URL +
+    "?callback=" + callbackName +
+    "&_=" + Date.now();
+
+  document.body.appendChild(script);
 }
+
 $("#searchForm").addEventListener("submit", event => { event.preventDefault(); state.query = searchInput.value; render(); $("#results").scrollIntoView({behavior:"smooth"}); });
 searchInput.addEventListener("input", () => {
   state.query = searchInput.value;
