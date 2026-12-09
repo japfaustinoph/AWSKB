@@ -258,7 +258,7 @@
     });
   }
 
-  function loadData() {
+    function loadData() {
     $("recentArticles").innerHTML = `<div class="state-card"><span class="loader"></span><p>Loading knowledge...</p></div>`;
     if (!API_URL || API_URL.includes("PASTE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
       state.loaded = true;
@@ -278,20 +278,38 @@
       if (script.parentNode) script.parentNode.removeChild(script);
       window.clearTimeout(timeoutId);
     };
+
     window[callbackName] = payload => {
       cleanup();
+      console.log("[Knowledge Hub] API response:", payload);
+      if (!payload || payload.success !== true) {
+        const detail = payload && payload.error ? " Message: " + payload.error : "";
+        showLoadError("The API answered, but not with success: true." + detail);
+        return;
+      }
       try {
-        if (!payload || payload.success !== true) throw new Error("The knowledge API returned an invalid response.");
         state.entries = normalizePayload(payload);
         state.loaded = true;
         state.loadError = false;
         afterLoad();
       } catch (error) {
-        showLoadError();
+        console.error("[Knowledge Hub] Display error:", error);
+        showLoadError("The data loaded, but the page could not display it: " + error.message);
       }
     };
-    script.onerror = () => { cleanup(); showLoadError(); };
-    const timeoutId = window.setTimeout(() => { cleanup(); showLoadError(); }, 15000);
+
+    script.onerror = () => {
+      cleanup();
+      console.error("[Knowledge Hub] The browser could not load the API URL.");
+      showLoadError("The browser could not load the API URL. It may be blocked, wrong, or asking for a Google sign-in.");
+    };
+
+    const timeoutId = window.setTimeout(() => {
+      cleanup();
+      console.error("[Knowledge Hub] No response within 15 seconds.");
+      showLoadError("No response from the API within 15 seconds.");
+    }, 15000);
+
     script.src = API_URL + (API_URL.includes("?") ? "&" : "?") +
       "callback=" + encodeURIComponent(callbackName) + "&_=" + Date.now();
     document.head.appendChild(script);
@@ -307,10 +325,11 @@
       `<div class="empty-state"><h3>No troubleshooting entries yet</h3><p>Connect your knowledge sheet to display troubleshooting guides.</p></div>`;
   }
 
-  function showLoadError() {
+  function showLoadError(reason) {
     state.loadError = true;
+    const detail = reason ? `<p style="font-size:13px;opacity:.8">${escapeHTML(reason)}</p>` : "";
     ["recentArticles", "exploreResults", "searchResults", "troubleResults"].forEach(id => {
-      if ($(id)) $(id).innerHTML = `<div class="error-state"><strong>Unable to load knowledge.</strong><p>Please try again in a moment.</p><button type="button" id="retryLoad">Try again</button></div>`;
+      if ($(id)) $(id).innerHTML = `<div class="error-state"><strong>Unable to load knowledge.</strong><p>Please try again in a moment.</p>${detail}<button type="button" id="retryLoad">Try again</button></div>`;
     });
   }
 
