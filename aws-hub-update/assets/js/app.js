@@ -12,7 +12,7 @@
 (() => {
   "use strict";
 
-  const API_URL = "https://script.google.com/macros/s/AKfycbwwlGSo8T_Y3yg_8ZFk8rwPZna-B68ZhSfNLzPC5xtyTamoY6YlPhNHIhBqwmKG8PwQ/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbx_KnptoHtiP0qJ1VQyW8ALD--ipdiRQ57YmtD5c9RPy1aAoYMvw4fosW78NMNW1pLz/exec";
 
   const CATEGORIES = [
     "Foundational IT",
